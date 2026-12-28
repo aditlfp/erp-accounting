@@ -1,0 +1,643 @@
+/* ERP workspace. Imported by the Tailwind base plugin, scoped away from print layouts. */
+html:root {
+    color-scheme: light;
+    --erp-text: #182e39;
+    --erp-ease: cubic-bezier(.22,.8,.25,1);
+    --erp-frame: inset 0 1px 0 #fff, 0 0 0 1px #29485e12, 0 0 0 4px #ffffff80, 0 8px 24px -12px #24466126;
+    scroll-padding-top: 6rem;
+}
+body.font-sans { font-family: "Plus Jakarta Sans", "Segoe UI Variable", "Segoe UI", system-ui, sans-serif; }
+body .erp-shell { padding: 12px 12px 0; min-height: 100dvh; }
+.erp-shell > .sticky {
+    top: 12px;
+    height: 64px;
+    padding-inline: clamp(12px, 1.5vw, 24px);
+    border: 0;
+    border-radius: 24px;
+    background: rgb(252 253 254 / 94%);
+    backdrop-filter: blur(18px);
+    box-shadow: var(--erp-frame);
+}
+.erp-shell > .sticky .uppercase, .erp-sidebar .uppercase, .erp-shell th {
+    letter-spacing: .065em;
+}
+/* App top bar: brand and workspace on the left, language and account on the right. */
+.erp-shell > .sticky { border-radius: 18px; padding-inline: 18px; }
+.erp-shell > .sticky > div { gap: 12px; }
+.erp-shell > .sticky > div:first-child > .min-w-0 { gap: 10px; }
+.erp-shell > .sticky .h-10 { border-radius: 12px; flex: none; }
+.erp-shell > .sticky > div:first-child p { line-height: 1.35; }
+.erp-shell > .sticky > div:first-child .uppercase { font-size: 10px; letter-spacing: .09em; }
+.erp-shell > .sticky > div:first-child > div:last-child {
+    padding-inline-start: 20px;
+    margin-inline-start: 8px;
+    border-inline-start: 1px solid #d6e0e6;
+}
+.erp-shell > .sticky > div:first-child > div:last-child p:last-child {
+    margin: 0;
+    font-size: 13px;
+    color: #506472;
+    line-height: 26px;
+}
+@media (min-width: 1024px) {
+    .erp-shell > .sticky > div:first-child > div:last-child { display: block; }
+}
+.erp-shell .workspace-search {
+    position: relative;
+    width: clamp(300px, 30vw, 480px);
+    color: #506472;
+}
+.workspace-search svg { position: absolute; left: 13px; top: 12px; pointer-events: none; }
+.erp-shell .workspace-search input {
+    display: block;
+    width: 100%;
+    height: 40px;
+    padding: 0 12px 0 38px;
+    border: 1px solid #d6e0e6;
+    border-radius: 12px;
+    background: #f5f8fa;
+    font-size: 13px;
+    color: #182e39;
+}
+.erp-shell .workspace-search input:focus {
+    background: white;
+    border-color: #008299;
+    box-shadow: 0 0 0 3px #0082991c;
+}
+.workspace-search kbd {
+    display: none;
+    position: absolute;
+    right: 10px;
+    top: 10px;
+    font-family: inherit;
+    font-size: 11px;
+    line-height: 18px;
+    padding: 0 5px;
+    border: 1px solid #d6e0e6;
+    border-radius: 5px;
+    pointer-events: none;
+}
+@media (min-width: 1150px) {
+    .workspace-search input:placeholder-shown:not(:focus) + kbd { display: block; }
+}
+.workspace-search .search-panel {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    width: max(100%, 360px);
+    max-height: min(440px, 55dvh);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border: 1px solid #d6e0e6;
+    border-radius: 14px;
+    background: white;
+    padding: 6px;
+    box-shadow: 0 12px 32px #182e3920;
+}
+.erp-shell > .sticky .workspace-search .search-panel a[role=option] {
+    border-radius: 9px;
+    display: block;
+    height: auto;
+    padding: 9px 12px;
+    color: #182e39;
+    font-size: 14px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+.erp-shell > .sticky .workspace-search .search-panel a:is(:hover,[aria-selected=true]) {
+    background: #e4f4f7;
+    color: #00566a;
+}
+.search-panel small, .search-panel p { display: block; font-size: 12px; font-weight: 400; color: #506472; }
+.search-panel p:not(:empty) { padding: 10px 12px; }
+@media (max-width: 1149px) {
+    .erp-shell > .sticky > div:first-child > div:last-child { display: none; }
+}
+@media (max-width: 919px) {
+    .erp-shell > .sticky { height: 108px; padding-bottom: 46px; }
+    .erp-shell .workspace-search { position: absolute; inset: auto 10px 9px; width: auto; }
+    .workspace-search .search-panel { width: 100%; }
+    .erp-shell .workspace-search input { font-size: 16px; }
+    .erp-shell .workspace-search input::placeholder { font-size: 13px; }
+    html:root { scroll-padding-top: 128px; }
+}
+
+.erp-shell > .sticky > div:first-child > div:last-child p:first-child,
+.erp-shell > .sticky > div:last-child > div:has(> a) > span,
+.erp-shell > .sticky > div:last-child .text-right > .uppercase { display: none; }
+.erp-shell > .sticky > div:last-child > div:has(> a) {
+    display: flex;
+    align-items: center;
+    padding: 3px;
+    gap: 2px;
+    background: #edf2f5;
+    border: none;
+    border-radius: 12px;
+    margin-inline-end: 6px;
+}
+.erp-shell > .sticky > div:last-child > div > a {
+    padding: 0 10px;
+    display: grid;
+    place-items: center;
+    min-width: 36px;
+    height: 32px;
+    border-radius: 9px;
+}
+.erp-shell > .sticky > div:last-child > div > a:not(.bg-blue-600):not(:hover) { background: transparent; }
+.erp-shell > .sticky > div:last-child > .h-11 {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    color: #00566a;
+    background: #d9f1f3;
+    flex: none;
+}
+.erp-shell > .sticky .text-right { order: 1; margin-left: -4px; text-align: left; }
+.erp-shell > .sticky .truncate { max-width: 10rem; margin-top: 0; font-size: 13px; }
+.erp-shell > .sticky form { order: 2; padding-left: 12px; border-left: 1px solid #d6e0e6; }
+.erp-shell > .sticky form button {
+    height: 38px;
+    padding: 0 12px;
+    border-radius: 11px;
+    font-size: 13px;
+}
+.erp-shell > .sticky form button:not(:hover) { background: transparent; border-color: transparent; color: #485d69; }
+@media (max-width: 767px) {
+    .erp-shell > .sticky { padding-inline: 8px; }
+    .erp-shell > .sticky > div:last-child > div:has(> a) { margin: 0; }
+    .erp-shell > .sticky form { padding-left: 0; border: 0; }
+    .erp-shell > .sticky form button { padding: 0 8px; height: 44px; }
+    .erp-shell > .sticky > div:last-child > div > a { min-width: 34px; padding: 0 7px; height: 36px; }
+}
+@media (max-width: 359px) {
+    .erp-shell > .sticky > div:last-child > .h-11 { display: none; }
+}
+.erp-shell > .flex > .fixed { top: 84px; bottom: 8px; left: 8px; overflow: hidden; border-radius: 20px; }
+.erp-shell > .flex > .hidden:has(> .erp-sidebar) {
+    width: clamp(15rem, 19vw, 17rem);
+    position: sticky;
+    align-self: start;
+    top: 88px;
+    margin-top: 12px;
+    height: calc(100dvh - 100px);
+}
+.erp-shell .erp-sidebar { border: 0; border-radius: 20px; overflow: hidden; background: #f9fbfc; }
+.erp-sidebar > .overflow-y-auto { min-height: 0; padding: 16px 10px; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #c4d1da transparent; }
+.erp-sidebar .space-y-8 > div + div { margin-top: 20px; }
+.erp-sidebar .mt-3 { margin-top: 6px; }
+.erp-sidebar a.flex { min-height: 40px; padding: 8px 10px; border-radius: 12px; font-size: 13px; font-weight: 500; line-height: 1.35; }
+.erp-sidebar a.flex + a.flex { margin-top: 2px; }
+.erp-sidebar a.bg-blue-600 { color: #00566a; background: #dbf0f4; font-weight: 700; }
+.erp-sidebar a.bg-blue-600 > span { background: currentColor; width: 6px; height: 6px; flex: none; }
+.erp-sidebar a svg { width: 18px; height: 18px; }
+.erp-sidebar a path { stroke-width: 1.5; }
+.erp-sidebar > .border-t { padding: 12px 18px; }
+.erp-sidebar .erp-panel-muted { background: transparent; border: 0; padding: 0; }
+.erp-sidebar .erp-panel-muted p { font-size: 12px; line-height: 1.4; margin-top: 4px; }
+@media (max-height: 580px) {
+    .erp-sidebar > .border-t { max-height: 20%; overflow-y: auto; }
+}
+.erp-shell .max-w-7xl > div:first-child { font-size: 12px; }
+.erp-shell .max-w-7xl > div:has(h1) { margin-top: -8px; }
+.erp-shell h1, body > main h1 { letter-spacing: -.035em; line-height: 1.22; }
+.erp-shell h1 + p { max-width: 62ch; line-height: 1.5; }
+.erp-shell div:has(> h1) > p:first-child {
+    display: inline-flex;
+    padding: 3px 10px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #00566a;
+    background: #deedf1;
+    border-radius: 99px;
+}
+.erp-shell .erp-panel, body > main > section > .max-w-md {
+    border: 0;
+    border-radius: 20px;
+    box-shadow: var(--erp-frame);
+}
+.erp-shell .erp-panel .erp-panel { box-shadow: none; background: #f5f8fa; }
+.erp-shell .erp-panel h3 { font-size: 17px; line-height: 1.35; letter-spacing: -.02em; font-weight: 650; }
+.erp-shell .erp-panel > .border-b { padding-bottom: 16px; margin-bottom: 16px; }
+.erp-shell .erp-panel > .border-b p { font-size: 13px; }
+
+.erp-shell .erp-panel:has(.erp-metric) > .mt-4 { margin-top: 10px; font-size: 12px; line-height: 1.4; }
+.erp-shell .erp-panel:has(.erp-metric) > .mt-4 span { font-weight: 500; }
+.erp-shell .erp-metric { font-size: clamp(18px, 9cqi, 32px); letter-spacing: -.045em; font-variant-numeric: tabular-nums; }
+
+/* Filter labels and controls are adjacent siblings in Blade. */
+.erp-shell form > .erp-panel:has(> .grid.flex-1) { flex-direction: column; align-items: stretch; }
+.erp-shell form > .erp-panel > .grid.flex-1 {
+    grid-template-columns: minmax(0,1fr);
+    gap: 8px 16px;
+}
+.erp-shell form > .erp-panel > .grid.flex-1 > label { margin: 0; align-self: center; }
+.erp-shell form > .erp-panel > .grid.flex-1 > .erp-input + label { margin-top: 8px; }
+.erp-shell form > .erp-panel > .flex.shrink-0 { justify-content: flex-end; flex-wrap: wrap; }
+@media (min-width: 768px) {
+    .erp-shell form > .erp-panel > .grid.flex-1:has(> label + .erp-input) {
+        grid-template-columns: repeat(2, minmax(6rem, .42fr) minmax(0,1fr));
+        row-gap: 12px;
+    }
+    .erp-shell form > .erp-panel > .grid.flex-1:has(> div > label) {
+        grid-template-columns: repeat(auto-fit,minmax(170px,1fr));
+        row-gap: 16px;
+    }
+    .erp-shell form > .erp-panel > .grid.flex-1:has(> :nth-child(4n+2):last-child) > input[name="search"]:nth-child(2) {
+        grid-column: span 3;
+    }
+    .erp-shell form > .erp-panel > .grid.flex-1 > .erp-input + label { margin-top: 0; }
+}
+body .erp-input {
+    min-width: 0;
+    min-height: 44px;
+    background-color: #fbfcfd;
+    border-color: #acbdc7;
+    box-shadow: inset 0 2px 3px #233b4b08, 0 0 0 3px #273d5305;
+}
+body .erp-input:focus {
+    border-color: #00758a;
+    box-shadow: 0 0 0 3px #00829926;
+}
+body :is(.erp-input,button,a):focus-visible { outline: 2px solid #00758a; outline-offset: 3px; }
+body :is(.erp-input,button):disabled { cursor: not-allowed; opacity: .6; }
+body :is(.erp-button-primary,.erp-button-danger,.erp-button-secondary,.erp-button-ghost) {
+    min-height: 42px;
+    border-radius: 999px;
+    padding-inline: 20px;
+    line-height: 1.3;
+}
+body .erp-button-primary { box-shadow: inset 0 1px 1px #ffffff45, 0 4px 10px -4px #00566a66; }
+body .erp-button-secondary { background: #f9fbfc; border-color: #c2d0d8; }
+body .erp-button-secondary:hover { background: #e8f0f4; }
+body .erp-panel .overflow-x-auto { scrollbar-width: thin; scrollbar-color: #9db1bd transparent; }
+.erp-shell table { font-variant-numeric: tabular-nums; }
+.erp-shell table thead th { background: #edf3f6; color: #344f60; font-size: 12px; white-space: nowrap; padding: 12px; }
+.erp-shell table tbody td { padding: 12px; vertical-align: middle; }
+.erp-shell table tbody tr:is(:hover,:focus-within) > td { background-color: #e8f4f7; }
+.erp-shell table :is(.erp-button-secondary,.erp-button-ghost,.erp-button-primary,.erp-button-danger) { min-height: 36px; padding-inline: 12px; }
+.erp-shell table .erp-button-ghost { color: #006478; }
+.erp-shell table :is(input,select).erp-input { min-width: 8rem; }
+.erp-shell table td:has(> .flex.justify-end) { white-space: nowrap; }
+@media (max-width: 767px) {
+    body .erp-shell { padding: 8px 0 0; }
+    .erp-shell > .sticky { top: 8px; margin-inline: 8px; gap: 6px; }
+    .erp-shell > .sticky > div { gap: 8px; }
+    .erp-shell .max-w-7xl > div:has(h1) .flex-wrap { width: 100%; }
+    .erp-shell .max-w-7xl > div:has(h1) .flex-wrap > * { flex: 1 1 auto; }
+    .erp-shell .erp-sidebar a.flex, body :is(.erp-button-primary,.erp-button-secondary) { min-height: 44px; }
+    body .erp-input { font-size: 16px; }
+    .erp-shell main > .space-y-6 > .grid:has(> .erp-panel) { grid-template-columns: minmax(0,1fr); }
+}
+@media (prefers-reduced-motion: no-preference) {
+    body :is(a,button,.erp-input) {
+        transition: transform 180ms var(--erp-ease), background-color 180ms var(--erp-ease), box-shadow 180ms var(--erp-ease), color 180ms var(--erp-ease);
+    }
+    body :is(.erp-button-primary,.erp-button-secondary,.erp-button-danger,.erp-button-ghost):active { transform: scale(.98); }
+    .erp-sidebar a:hover svg { transform: translateX(2px); }
+    .erp-sidebar a svg { transition: transform 200ms var(--erp-ease); }
+    @keyframes erp-arrive {
+        from { opacity: .65; transform: translateY(6px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    .erp-shell main > div > .erp-panel, .erp-sidebar > div:first-child > div { animation: erp-arrive 360ms var(--erp-ease) both; }
+    .erp-sidebar > div:first-child > div:nth-child(2) { animation-delay: 40ms; }
+    .erp-sidebar > div:first-child > div:nth-child(3) { animation-delay: 80ms; }
+    @supports (animation-timeline: view()) {
+        .erp-shell main .grid > .erp-panel {
+            animation: erp-arrive 1s var(--erp-ease) both;
+            animation-timeline: view();
+            animation-range: entry 0% entry 18%;
+        }
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    body .erp-shell .transition, body .erp-input { transition: none; }
+}
+
+/* Journal entry: give the account name an entire line in each narrow column. */
+.erp-shell .erp-panel:has(> .space-y-4 > template[x-for*="Rows"]) .grid:has(> div > select[name$="[chart_account_id]"]) {
+    grid-template-columns: minmax(0,1fr) auto;
+    align-items: end;
+    gap: 12px;
+}
+.erp-shell .grid:has(> div > select[name$="[chart_account_id]"]) > div:first-child { grid-column: 1 / -1; }
+.erp-shell .erp-panel:has(> .space-y-4 > template[x-for*="Rows"]) .erp-button-danger {
+    font-size: 13px;
+    min-height: 44px;
+    padding-inline: 14px;
+}
+.erp-shell .erp-panel:has(> .space-y-4 > template[x-for*="Rows"]) .justify-between { flex-wrap: wrap; }
+@media (max-width: 480px) {
+    .erp-shell .erp-panel:has(> .space-y-4 > template[x-for*="Rows"]) .grid:has(> div > select[name$="[chart_account_id]"]) {
+        grid-template-columns: minmax(0,1fr);
+    }
+    .erp-shell .erp-panel:has(> .space-y-4 > template[x-for*="Rows"]) .erp-button-danger { width: 100%; }
+}
+
+
+/* Shared workspace for master records, transactions and reports. */
+@media screen {
+    .erp-shell main, .erp-shell main :is(form, .grid, .grid > *, .erp-panel-muted) { min-width: 0; }
+    .erp-shell main :is(.erp-panel-muted, .erp-panel) { overflow-wrap: anywhere; }
+    .erp-shell main .erp-panel-muted {
+        border-color: #dce6ec;
+        background: #f5f8fa;
+        border-radius: 14px;
+    }
+    .erp-shell main .grid > .erp-panel:has(.erp-metric) { container-type: inline-size; }
+    .erp-shell main .erp-panel-muted :is(.text-2xl,.text-3xl), .erp-shell main [x-text^="currency("] {
+        font-family: "JetBrains Mono", monospace;
+        font-size: clamp(16px, 1.32vw, 23px);
+        letter-spacing: -.035em;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+        line-height: 1.4;
+    }
+    .erp-shell main :is(.erp-panel-muted,.erp-panel) .uppercase { letter-spacing: .06em; }
+    .erp-shell main .grid:not(:has(> :nth-child(10))) > .erp-panel:has(.erp-metric) {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 4px;
+    }
+    .erp-shell main form .erp-label { font-size: 13px; font-weight: 600; color: #334d5c; }
+    .erp-shell main form .erp-input:is([type=number],[type=date],[type=month]) { font-variant-numeric: tabular-nums; }
+    .erp-shell main form .erp-input[type=number] { text-align: right; }
+    .erp-shell main form textarea.erp-input { min-height: 96px; resize: vertical; }
+    .erp-shell main form .erp-input[readonly] { color: #355268; background: #edf3f6; border-color: #d2dfe6; }
+    .erp-shell main form label:has(> input[type=checkbox]) { min-height: 42px; cursor: pointer; }
+    .erp-shell main form :is(input[type=checkbox],input[type=radio]) { width: 18px; height: 18px; flex: none; }
+    .erp-shell main form > .erp-panel > .grid.flex-1 > div { min-width: 0; }
+    .erp-shell main form > .erp-panel > .grid.flex-1 > div:has(.erp-input) { align-self: end; }
+    .erp-shell main .overflow-x-auto:has(> table) { overscroll-behavior-inline: contain; }
+    .erp-shell main table :is(th,td) { overflow-wrap: normal; line-height: 1.45; }
+    .erp-shell main table td { min-width: 6rem; }
+    .erp-shell main table td:has(.rounded-full), .erp-shell main table td.text-right { white-space: nowrap; }
+    .erp-shell main table :is(td,th).text-right { font-variant-numeric: tabular-nums; }
+    .erp-shell main table .erp-button-danger:not(:hover,:focus-visible) {
+        color: #a92c26;
+        background: #fff1ef;
+        box-shadow: inset 0 0 0 1px #f3c9c6;
+    }
+    .erp-shell main table .erp-button-ghost:hover { background: #e0eef3; }
+    .erp-shell main table td .rounded-full.uppercase { font-size: 11px; letter-spacing: .03em; font-weight: 600; }
+    .erp-shell main .erp-panel:has(> nav) { padding: 12px 16px; }
+    .erp-shell main nav[role=navigation] a { min-height: 36px; }
+    .erp-shell main nav[role=navigation] [aria-current=page] > span { background: #006b80; color: #fcfdfe; }
+    .erp-shell main .py-12:has(.max-w-xl) { padding: 0; }
+    .erp-shell main .max-w-7xl:has(> .bg-surface > .max-w-xl) { padding: 0; }
+    .erp-shell main .bg-surface:has(> .max-w-xl) { border-radius: 20px; box-shadow: var(--erp-frame); padding: 24px; }
+    .erp-shell main .bg-surface > .max-w-xl > section > header h2 { color: #182e39; font-weight: 650; }
+    .erp-shell main form[action$="/settings"] > .flex.justify-end { padding-block: 8px; }
+    .erp-shell main form[action$="/settings"] .grid > label:has(input[type=checkbox]) {
+        padding: 12px 16px;
+        background: #f1f6f8;
+        border-radius: 12px;
+    }
+    .erp-shell main form[action$="/settings"] .grid > label:has(input:checked) { background: #e2f2f4; color: #075569; }
+    .erp-shell main .erp-panel .erp-panel-muted .flex { flex-wrap: wrap; }
+    .erp-shell .erp-sidebar > .overflow-y-auto { scrollbar-gutter: stable; }
+    .erp-shell .erp-sidebar > .overflow-y-auto > div + div { margin-top: 18px; }
+    .erp-shell .erp-sidebar > .overflow-y-auto > div > p { color: #47606e; letter-spacing: .09em; }
+    .erp-shell .erp-sidebar > .overflow-y-auto > div > .mt-3 { margin-top: 6px; }
+    .erp-shell .erp-sidebar a.flex { scroll-margin-block: 38px; }
+    .erp-shell .erp-sidebar a.flex:focus-visible { outline-offset: -2px; }
+    .erp-shell .erp-sidebar a.flex > div { min-width: 0; }
+    .erp-shell .erp-sidebar a.flex > div > span { overflow-wrap: anywhere; }
+    .erp-shell .erp-sidebar a.flex.bg-blue-600 { box-shadow: inset 3px 0 0 #006b80; }
+    .erp-shell .erp-sidebar a.flex.bg-blue-600 > span { display: none; }
+    .erp-shell .erp-sidebar > .border-t { flex-shrink: 0; }
+}
+@media screen and (min-width: 768px) {
+    .erp-shell main .grid:has(> .erp-panel:nth-child(5):last-child .erp-metric) {
+        grid-template-columns: repeat(6,minmax(0,1fr));
+    }
+    .erp-shell main .grid:has(> .erp-panel:nth-child(5):last-child .erp-metric) > .erp-panel { grid-column: span 2; }
+    .erp-shell main .grid:has(> .erp-panel:nth-child(5):last-child .erp-metric) > .erp-panel:nth-child(n+4) { grid-column: span 3; }
+    .erp-shell main .grid:has(> .erp-panel-muted:nth-child(5):last-child) { grid-template-columns: repeat(auto-fit,minmax(185px,1fr)); }
+    .erp-shell main form .grid:has(> div > [name="invoice_no"]) { grid-template-columns: repeat(auto-fit,minmax(min(220px,100%),1fr)); }
+    .erp-shell main .grid:has(> div > input[name^="item_rows"]) { grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
+}
+@media screen and (min-width: 1280px) {
+    .erp-shell main .grid:has(> div > input[name^="item_rows"]) { grid-template-columns: 1.15fr 1.5fr minmax(160px,.85fr) auto; }
+}
+@media screen and (max-width: 767px) {
+    .erp-shell main .erp-panel { padding: 16px; }
+    .erp-shell main .erp-panel > .flex:has(> .shrink-0), .erp-shell main form .flex.justify-between { flex-wrap: wrap; }
+    .erp-shell main form .flex.justify-end:has(> button[type=submit]) { gap: 8px; flex-wrap: wrap; }
+    .erp-shell main form .flex.justify-end:has(> button[type=submit]) > :is(button,a) { flex: 1 1 auto; }
+    .erp-shell main table :is(th,td) { padding: 10px; font-size: 13px; }
+    .erp-shell main .erp-panel .erp-panel-muted { padding: 14px; }
+    .erp-shell main .erp-panel > .overflow-hidden:has(table) { margin-inline: -6px; border-radius: 12px; }
+}
+
+/* The section breaks follow the routes in both copies of the navigation. */
+@media screen {
+    .erp-sidebar:not(:has(.erp-nav-group)) :is(a[href$="/master-data/head-offices"], a[href$="/sales-invoices"], a[href$="/purchase-invoices"], a[href$="/reports/accounting/opening-balance"], a[href$="/reports/accounting/consolidated-balance-sheet"]) {
+        position: relative;
+        margin-top: 42px !important;
+    }
+    .erp-sidebar:not(:has(.erp-nav-group)) :is(a[href$="/master-data/head-offices"], a[href$="/sales-invoices"], a[href$="/purchase-invoices"], a[href$="/reports/accounting/opening-balance"], a[href$="/reports/accounting/consolidated-balance-sheet"])::before {
+        position: absolute;
+        inset: -32px 0 auto;
+        padding: 7px 10px 0;
+        border-top: 1px solid #dde6eb;
+        color: #47606e;
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: .065em;
+        line-height: 16px;
+        pointer-events: none;
+    }
+    .erp-sidebar:not(:has(.erp-nav-group)) a[href$="/master-data/head-offices"]::before { content: "Organisasi" / ""; }
+    html:lang(en) .erp-sidebar:not(:has(.erp-nav-group)) a[href$="/master-data/head-offices"]::before { content: "Organization" / ""; }
+    .erp-sidebar:not(:has(.erp-nav-group)) a[href$="/sales-invoices"]::before { content: "Penjualan & Piutang" / ""; }
+    html:lang(en) .erp-sidebar:not(:has(.erp-nav-group)) a[href$="/sales-invoices"]::before { content: "Sales & Receivables" / ""; }
+    .erp-sidebar:not(:has(.erp-nav-group)) a[href$="/purchase-invoices"]::before { content: "Pembelian & Utang" / ""; }
+    html:lang(en) .erp-sidebar:not(:has(.erp-nav-group)) a[href$="/purchase-invoices"]::before { content: "Purchases & Payables" / ""; }
+    .erp-sidebar:not(:has(.erp-nav-group)) a[href$="/reports/accounting/opening-balance"]::before { content: "Laporan Keuangan" / ""; }
+    html:lang(en) .erp-sidebar:not(:has(.erp-nav-group)) a[href$="/reports/accounting/opening-balance"]::before { content: "Financial Reports" / ""; }
+    .erp-sidebar:not(:has(.erp-nav-group)) a[href$="/reports/accounting/consolidated-balance-sheet"]::before { content: "Konsolidasi" / ""; }
+    html:lang(en) .erp-sidebar:not(:has(.erp-nav-group)) a[href$="/reports/accounting/consolidated-balance-sheet"]::before { content: "Consolidation" / ""; }
+}
+
+/* Keyboard-operable disclosure groups for desktop and mobile navigation. */
+.erp-shell .erp-sidebar .overflow-y-auto > details.erp-nav-group { margin-top: 4px; }
+.erp-shell .erp-sidebar .erp-nav-group > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 44px;
+    padding: 8px 10px;
+    cursor: pointer;
+    border-radius: 12px;
+    color: #314e5f;
+    font-size: 13px;
+    line-height: 1.35;
+    font-weight: 650;
+    list-style: none;
+}
+.erp-shell .erp-sidebar .erp-nav-group > summary::-webkit-details-marker { display: none; }
+.erp-shell .erp-sidebar .erp-nav-group > summary:hover { background: #e9eff3; }
+.erp-shell .erp-sidebar .erp-nav-group > summary:focus-visible { outline-offset: -2px; }
+.erp-shell .erp-sidebar .erp-nav-group > summary::after {
+    content: "";
+    height: 7px;
+    width: 7px;
+    flex: none;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: rotate(-45deg);
+    margin-right: 4px;
+}
+.erp-shell .erp-sidebar .erp-nav-group[open] > summary::after { transform: rotate(45deg); }
+.erp-shell .erp-sidebar .erp-nav-group:has([aria-current=page]) > summary { color: #006b80; }
+.erp-shell .erp-sidebar .erp-nav-group > div { margin: 0 0 10px 6px; }
+@media (prefers-reduced-motion: no-preference) {
+    .erp-shell .erp-sidebar .erp-nav-group > summary::after { transition: transform 180ms var(--erp-ease); }
+}
+
+/* Dashboard only: the two chart grids distinguish this page from reports. */
+.erp-shell .max-w-7xl:has(> main .h-72) { gap: 16px; }
+.erp-shell .max-w-7xl:has(> main .h-72) > div:first-child,
+.erp-shell .max-w-7xl:has(> main .h-72) h1 ~ p,
+.erp-shell .max-w-7xl:has(> main .h-72) div:has(> h1) > p:first-child { display: none; }
+.erp-shell .max-w-7xl:has(> main .h-72) h1 { margin: 0; }
+.erp-shell .max-w-7xl:has(> main .h-72) .flex:has(> div > h1) { gap: 10px; }
+.erp-shell main > .space-y-6:has(> .grid > section > .h-72) {
+    display: grid;
+    grid-template-columns: minmax(0,1fr);
+    gap: 14px;
+    padding-bottom: 0;
+}
+.erp-shell main .grid:has(> section > .h-72),
+.erp-shell main .grid:has(> section > .h-72) > .space-y-6 { display: contents; }
+.erp-shell main .grid:has(> section > .h-72) section.erp-panel {
+    margin: 0;
+    padding: 16px;
+    border-radius: 16px;
+    grid-column: auto;
+}
+.erp-shell main .grid:has(> section > .h-72) .border-b {
+    border: 0;
+    padding: 0;
+    margin-bottom: 10px;
+}
+.erp-shell main .grid:has(> section > .h-72) h3 { font-size: 15px; }
+.erp-shell main .grid:has(> section > .h-72) .border-b p { font-size: 12px; line-height: 1.4; }
+.erp-shell main .grid:has(> section > .h-72) .space-y-6 > section > .border-b p { display: none; }
+
+/* DashboardService returns five counts, then revenue, expense, AR, AP, cash. */
+.erp-shell main .grid:has(> :nth-child(10):last-child .erp-metric) {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 8px;
+}
+.erp-shell main .grid:has(> :nth-child(10):last-child .erp-metric) > .erp-panel {
+    padding: 10px 12px;
+    border-radius: 14px;
+    box-shadow: 0 1px 4px #1537470d;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+.erp-shell main .grid:has(> :nth-child(10):last-child .erp-metric) > :nth-child(n+6) { order: -1; }
+.erp-shell main .grid:has(> :nth-child(10):last-child .erp-metric) > :last-child {
+    order: -2;
+    grid-column: 1 / -1;
+    background: #d9f1f3;
+}
+.erp-shell main .grid:has(> :nth-child(10):last-child .erp-metric) .mt-4 { display: none; }
+.erp-shell main .grid:has(> :nth-child(10):last-child .erp-metric) .text-sm { font-size: 12px; line-height: 1.35; }
+.erp-shell main .grid:has(> :nth-child(10):last-child .erp-metric) .erp-metric {
+    font-size: clamp(16px, 10cqi, 26px);
+    margin-top: 6px;
+    overflow-wrap: anywhere;
+}
+.erp-shell main .grid:has(> :nth-child(10):last-child .erp-metric) > :nth-child(-n+5) {
+    padding: 7px 10px;
+    background: transparent;
+    box-shadow: none;
+}
+.erp-shell main .grid:has(> :nth-child(10):last-child .erp-metric) > :nth-child(-n+5) > div:first-child {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+.erp-shell main .grid:has(> :nth-child(10):last-child .erp-metric) > :nth-child(-n+5) .erp-metric { color: #203e4e; font-size: 16px; margin: 0; }
+
+/* Shortcuts come before charts. Keep the journal entry shortcut visible. */
+.erp-shell main .grid:has(> section > .h-72) > .space-y-6 > section:has(.erp-button-primary) {
+    order: -1;
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0;
+    background: transparent;
+    box-shadow: none;
+}
+.erp-shell main > .space-y-6:has(> .grid > section > .h-72) > .grid:first-child { order: -2; }
+.erp-shell main section:has(> .grid > .erp-button-primary) > .grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+.erp-shell main .grid:has(> section > .h-72) section:has(.erp-button-primary) .border-b { margin: 0; flex: none; }
+.erp-shell main .grid:has(> section > .h-72) section:has(.erp-button-primary) a { min-height: 36px; font-size: 13px; padding: 6px 14px; }
+.erp-shell main .erp-panel > .h-72 {
+    height: auto;
+    gap: 4px;
+    background: repeating-linear-gradient(to top,transparent 0 31px,#d6e0e680 31px 32px) top / 100% 128px no-repeat;
+}
+.erp-shell main .erp-panel .h-72 > div { min-width: max-content; gap: 6px; }
+.erp-shell main .erp-panel .h-72 .h-56 { height: 128px; gap: 4px; }
+.erp-shell main .erp-panel .h-56 > div { border-radius: 4px 4px 0 0; }
+.erp-shell main .erp-panel .h-72 .text-center { white-space: nowrap; }
+.erp-shell main .erp-panel .h-72 + .mt-5 { margin-top: 8px; }
+.erp-shell main .grid:has(> section > .h-72) section > .space-y-4 {
+    max-height: 168px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+}
+.erp-shell main .grid:has(> section > .h-72) .space-y-4 > .flex:has(.shrink-0) {
+    padding: 8px;
+    gap: 8px;
+    margin: 0;
+    border-width: 0 0 1px;
+    border-radius: 0;
+    background: transparent;
+    font-size: 13px;
+}
+.erp-shell main .grid:has(> section > .h-72) .space-y-4 .shrink-0 { max-width: 28%; }
+.erp-shell main .grid:has(> section > .h-72) section > .space-y-3 {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+}
+.erp-shell main .grid:has(> section > .h-72) section > .space-y-3 p { margin: 0; }
+.erp-shell main .grid:has(> section > .h-72) section > .space-y-3 .text-3xl { font-size: 22px; line-height: 1.2; }
+.erp-shell main .grid:has(> section > .h-72) section > .space-y-3 .leading-6 { font-size: 12px; line-height: 1.4; }
+@media (min-width: 768px) {
+    .erp-shell .max-w-7xl:has(> main .h-72) .flex:has(> div > h1) { flex-direction: row; justify-content: space-between; align-items: center; }
+    .erp-shell main > .space-y-6:has(> .grid > section > .h-72) { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .erp-shell main .grid:has(> :nth-child(10):last-child .erp-metric) { grid-template-columns: repeat(5,minmax(0,1fr)); }
+    .erp-shell main .grid:has(> :nth-child(10):last-child .erp-metric) > :last-child { grid-column: auto; }
+    .erp-shell main .grid:has(> section > .h-72) > section:has(> .h-72) { order: 0; }
+    .erp-shell main .grid:has(> section > .h-72) section:not(:has(.h-72,.erp-button-primary)) { order: 1; }
+}
+@media (max-width: 767px) {
+    .erp-shell main .grid:has(> :nth-child(10):last-child .erp-metric) > :nth-child(5) { grid-column: 1 / -1; }
+    .erp-shell main .grid:has(> section > .h-72) section:has(.erp-button-primary) .border-b { display: none; }
+    .erp-shell main .grid:has(> section > .h-72) section:has(.erp-button-primary) a { min-height: 42px; flex: auto; }
+    .erp-shell main .erp-panel .h-72 .h-56 { height: 96px; }
+    .erp-shell main .erp-panel .h-56 > .w-4 { width: 12px; }
+    .erp-shell main .erp-panel .h-56 > .w-8 { width: 24px; }
+    .erp-shell main .erp-panel > .h-72 { background-size: 100% 96px; }
+}

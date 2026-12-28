@@ -1,0 +1,93 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        color-scheme: dark;
+        --erp-bg: theme('colors.ink');
+        --erp-surface: theme('colors.surface');
+        --erp-muted: theme('colors.slate.100');
+        --erp-muted-strong: theme('colors.slate.200');
+        --erp-border: theme('colors.slate.200');
+        --erp-text: #fff;
+        --erp-text-muted: theme('colors.slate.400');
+        --erp-primary: theme('colors.blue.600');
+        --erp-primary-dark: theme('colors.blue.700');
+        --erp-success: theme('colors.emerald.500');
+        --erp-warning: theme('colors.amber.700');
+        --erp-danger: theme('colors.red.600');
+        --erp-radius: 16px;
+    }
+
+    body {
+        font-size: 14px;
+        font-family: 'Inter', sans-serif;
+        background-color: var(--erp-bg);
+        color: var(--erp-text);
+    }
+}
+
+@layer components {
+    .erp-shell {
+        @apply min-h-screen bg-ink text-slate-900;
+    }
+
+    .erp-sidebar {
+        @apply border-r border-slate-200 bg-surface;
+    }
+
+    .erp-panel {
+        @apply rounded-2xl border border-slate-200 bg-surface;
+    }
+
+    .erp-panel-muted {
+        @apply rounded-2xl border border-slate-200 bg-slate-50;
+    }
+
+    .erp-input {
+        @apply block w-full rounded-xl border border-slate-300 bg-ink px-4 py-2.5 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10;
+    }
+
+    .erp-label {
+        @apply mb-2 block text-sm font-medium text-slate-600;
+    }
+
+    .erp-button-primary {
+        @apply inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-ink transition hover:bg-blue-700 focus:outline-none focus:ring-4 focus:ring-blue-500/20;
+    }
+
+    .erp-button-secondary {
+        @apply inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-surface px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 focus:outline-none focus:ring-4 focus:ring-slate-300/30;
+    }
+
+    .erp-button-ghost {
+        @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-600 transition hover:bg-slate-100 hover:text-slate-900 focus:outline-none focus:ring-4 focus:ring-slate-300/30;
+    }
+
+    .erp-button-danger {
+        @apply inline-flex items-center justify-center gap-2 rounded-xl bg-red-600 px-4 py-2.5 text-sm font-semibold text-ink transition hover:bg-red-700 focus:outline-none focus:ring-4 focus:ring-red-500/20;
+    }
+}
+
+.erp-metric {
+    color: var(--erp-primary);
+    font: 700 32px/1.25 'JetBrains Mono', 'Fira Code', monospace;
+    overflow-wrap: anywhere;
+}
+
+.erp-panel { min-width: 0; }
+.erp-panel :is(th, td) { font-variant-numeric: tabular-nums; }
+tbody tr { border-bottom: 1px solid var(--erp-border); }
+tbody tr:hover > td { background-color: #252525; }
+:focus-visible { outline: 2px solid var(--erp-primary); outline-offset: 2px; }
+input:is([type="checkbox"], [type="radio"]):checked {
+    background-color: #125760;
+}
+input:is([type="checkbox"], [type="radio"]):not(:checked) {
+    background-color: var(--erp-bg);
+    border: 1px solid #737378;
+}
+
